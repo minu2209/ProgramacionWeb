@@ -1,7 +1,5 @@
 # M2 · Async Odyssey — Pokédex Regional
 
-> «El event loop no espera a nadie.»
-
 ## ¿Qué es este proyecto?
 
 Una **Pokédex regional** construida con **Vite + JavaScript (módulos ES)** que consume la [PokeAPI](https://pokeapi.co) con `fetch` y `async/await`, como parte de la misión M2 · Async Odyssey de la asignatura Programación Web 1: Cliente.
@@ -65,7 +63,7 @@ cache.js
 
 ### Asincronía
 
-- `pedirJSON` comprueba `respuesta.ok`, porque `fetch` **no** rechaza ante un 404 o un 500. Además distingue tres fallos: red caída o *timeout* (`AbortSignal.timeout`), error HTTP y JSON ilegible. Cada uno se lanza como un `ErrorApi` propio que lleva el código de estado.
+- `pedirJSON` comprueba `respuesta.ok`, porque `fetch` **no** rechaza ante un 404 o un 500. Además distingue tres fallos: red caída o _timeout_ (`AbortSignal.timeout`), error HTTP y JSON ilegible. Cada uno se lanza como un `ErrorApi` propio que lleva el código de estado.
 - Los Pokémon de cada bloque se piden **en paralelo**. Cargar la región sí tiene que ir antes, porque es la que da los ids.
 - Para ese paralelo se usa `Promise.allSettled` y no `Promise.all`: si falla 1 de 24 peticiones, se pintan las 23 que han llegado y se avisa del fallo en lugar de perder el bloque entero.
 - La interfaz tiene los cuatro estados que se ven en clase:
@@ -146,10 +144,10 @@ La IA se utilizó como apoyo para plantear y revisar soluciones, pero el código
 - Se probó la build de producción (`vite build`).
 - Las funciones de `transformar.js` se ejecutaron contra respuestas reales de la PokeAPI y contra objetos vacíos (`{}`, `null`), para comprobar que no lanzan errores.
 - La app se probó en el navegador con datos reales:
-  - DevTools → Network → *Offline* para ver el estado de error y el botón «Reintentar»;
+  - DevTools → Network → _Offline_ para ver el estado de error y el botón «Reintentar»;
   - búsqueda de un nombre inexistente y de textos raros (`?`, `#25`, `Mr. Mime`);
   - cambio rápido de región mientras otra cargaba, para comprobar que no se mezclan resultados;
-  - recarga de la página y comprobación en *Application → Local Storage* de que las peticiones salen de la caché.
+  - recarga de la página y comprobación en _Application → Local Storage_ de que las peticiones salen de la caché.
 
 ### ¿Qué se hizo manualmente?
 
