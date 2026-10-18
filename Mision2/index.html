@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pokédex regional construida sobre la PokeAPI con fetch, async/await y módulos ES">
+    <title>Pokédex Regional · M2 Async Odyssey</title>
+    <link rel="stylesheet" href="src/style.css">
+  </head>
+
+  <body>
+    <header class="cabecera">
+      <div class="luces" aria-hidden="true">
+        <span class="luz-grande"></span>
+        <span class="luz roja"></span>
+        <span class="luz amarilla"></span>
+        <span class="luz verde"></span>
+      </div>
+      <div class="titulo">
+        <h1>Pokédex Regional</h1>
+      </div>
+      <div class="cache">
+        <span id="info-cache"></span>
+        <button id="btn-vaciar-cache" class="boton boton-claro" type="button">Vaciar caché</button>
+      </div>
+    </header>
+
+    <section class="controles" aria-label="Filtros">
+      <label>
+        Región
+        <select id="region"></select>
+      </label>
+
+      <form id="buscador" role="search">
+        <label>
+          Buscar
+          <input id="texto-busqueda" type="search" placeholder="Nombre o número (Enter busca en toda la Pokédex)" autocomplete="off">
+        </label>
+      </form>
+
+      <label>
+        Tipo
+        <select id="tipo"></select>
+      </label>
+
+      <label>
+        Ordenar por
+        <select id="orden">
+          <option value="id">Número</option>
+          <option value="nombre">Nombre</option>
+          <option value="total">Poder total</option>
+          <option value="velocidad">Velocidad</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="contenido">
+      <main>
+        <!-- main.js sustituye este aviso al arrancar; solo se ve si el script no carga -->
+        <p id="info-lista" class="info-lista" aria-live="polite">Si ves este mensaje, la app no ha podido arrancar. Ábrela con <code>npm run dev</code> o, tras <code>npm run build</code>, abre <code>dist/index.html</code>.</p>
+        <section id="rejilla" class="rejilla" aria-live="polite"></section>
+        <div class="pie-lista">
+          <button id="btn-mas" class="boton" type="button" hidden>Cargar más</button>
+          <p id="aviso-mas" class="aviso-mas" role="status"></p>
+        </div>
+      </main>
+
+      <aside id="equipo" class="equipo" aria-label="Mi equipo"></aside>
+    </div>
+
+    <footer class="pie">
+      Datos de <a href="https://pokeapi.co" target="_blank" rel="noopener">PokeAPI</a> ·
+      Programación Web 1 · U-tad
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
