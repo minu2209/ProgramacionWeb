@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* El modo oscuro se activa con la clase "dark" en <html> (ver useTema). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Paleta propia: genera bg-crema, text-cafe, border-brasa, etc. */
+  --color-crema: #f7efe3;
+  --color-crema-oscuro: #ecdcc4;
+  --color-cafe: #2b1d14;
+  --color-cafe-claro: #5c4636;
+  --color-tueste: #1c120c;
+  --color-tueste-claro: #2a1c13;
+  --color-brasa: #b8390a;
+  --color-brasa-hover: #962d07;
+  --color-ambar: #fb923c;
+  --color-oliva: #4d6b3a;
+
+  /* Tipografías: generan font-titulo y font-texto. */
+  --font-titulo: "Fraunces", Georgia, serif;
+  --font-texto: "Inter", system-ui, sans-serif;
+
+  /* Espaciado con nombre: py-seccion, gap-gutter. */
+  --spacing-seccion: 5rem;
+  --spacing-gutter: 1.5rem;
+
+  /* Breakpoint extra para pantallas muy anchas. */
+  --breakpoint-3xl: 1920px;
+
+  /* BONUS: animación de entrada registrada como utilidad (animate-entrada). */
+  --animate-entrada: entrada 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-crema font-texto text-cafe antialiased dark:bg-tueste dark:text-crema;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brasa dark:outline-ambar;
+  }
+}
