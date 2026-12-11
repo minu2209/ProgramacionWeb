@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Tokens de marca de Bruma (los mismos de la M5). Cada uno genera su utilidad:
+   --color-brasa → bg-brasa, text-brasa…  --spacing-seccion → py-seccion. */
+@theme {
+  --color-crema: #f7efe3;
+  --color-crema-oscuro: #ecdcc4;
+  --color-cafe: #2b1d14;
+  --color-cafe-claro: #5c4636;
+  --color-tueste: #1c120c;
+  --color-tueste-claro: #2a1c13;
+  --color-brasa: #b8390a;
+  --color-brasa-hover: #962d07;
+  --color-ambar: #fb923c;
+  --color-oliva: #4d6b3a;
+
+  --spacing-seccion: 4rem;
+  --spacing-gutter: 1.5rem;
+
+  --animate-entrada: entrada 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Las fuentes las carga next/font y expone variables CSS; "inline" hace que
+   Tailwind use la variable tal cual en font-titulo y font-texto. */
+@theme inline {
+  --font-titulo: var(--font-fraunces), Georgia, serif;
+  --font-texto: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+  body {
+    @apply bg-crema font-texto text-cafe antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brasa;
+  }
+  @media (prefers-color-scheme: dark) {
+    body {
+      @apply bg-tueste text-crema;
+    }
+    :focus-visible {
+      @apply outline-ambar;
+    }
+  }
+}
