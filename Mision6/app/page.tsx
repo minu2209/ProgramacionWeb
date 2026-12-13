@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import TarjetaCafe from '@/components/TarjetaCafe';
+import { TarjetaCafe } from '@/components/Piezas';
 import { obtenerCafes } from '@/lib/api';
 
 // Server Component asíncrono: pide los datos a la API propia en el servidor.

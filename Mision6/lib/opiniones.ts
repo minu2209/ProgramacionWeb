@@ -1,4 +1,4 @@
-import type { NuevaOpinion, Opinion } from './tipos';
+import type { NuevaOpinion, Opinion } from './datos';
 
 /**
  * Almacén de opiniones EN MEMORIA. Basta para la misión, pero tiene límites que

@@ -1,17 +1,36 @@
-import { render, screen, waitFor } from '@testing-library/react';
+// Componentes con React Testing Library (jsdom): lo que ve y hace la persona usuaria.
+import '@testing-library/jest-dom/vitest';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import FormularioOpinion from '@/components/FormularioOpinion';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { Estrellas } from '@/components/Piezas';
+import { Buscador, FormularioOpinion } from '@/components/Interactivos';
 
+// Los dos componentes de cliente usan useRouter: un único doble sirve para ambos.
 const refresh = vi.fn();
-vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }) }));
+const replace = vi.fn();
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh, replace }), usePathname: () => '/' }));
+
+describe('Estrellas', () => {
+  it('anuncia la puntuación con coma decimal a los lectores de pantalla', () => {
+    render(<Estrellas valor={4.5} />);
+    expect(screen.getByRole('img', { name: '4,5 de 5' })).toBeInTheDocument();
+  });
+
+  it('sin valoración muestra un texto, no «0 de 5»', () => {
+    render(<Estrellas valor={null} />);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.getByText(/sin valoraciones/i)).toBeInTheDocument();
+  });
+
+  it('permite cambiar el texto vacío', () => {
+    render(<Estrellas valor={null} vacio="Aún sin nota" />);
+    expect(screen.getByText('Aún sin nota')).toBeInTheDocument();
+  });
+});
+
 
 const fetchFalso = vi.fn();
-beforeEach(() => {
-  refresh.mockClear();
-  fetchFalso.mockReset();
-  vi.stubGlobal('fetch', fetchFalso);
-});
 
 async function rellenar(usuario: ReturnType<typeof userEvent.setup>, { autor = 'Ana', nota = '5', texto = 'Un café buenísimo, repetiré.' } = {}) {
   if (autor) await usuario.type(screen.getByLabelText('Tu nombre'), autor);
@@ -21,6 +40,13 @@ async function rellenar(usuario: ReturnType<typeof userEvent.setup>, { autor = '
 const enviar = (usuario: ReturnType<typeof userEvent.setup>) => usuario.click(screen.getByRole('button', { name: 'Publicar opinión' }));
 
 describe('FormularioOpinion', () => {
+  beforeEach(() => {
+    refresh.mockClear();
+    fetchFalso.mockReset();
+    vi.stubGlobal('fetch', fetchFalso);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
   it('con el formulario vacío muestra los tres errores y NO llama a la API', async () => {
     const usuario = userEvent.setup();
     render(<FormularioOpinion slug="huila-el-paraiso" />);
@@ -106,5 +132,59 @@ describe('FormularioOpinion', () => {
     expect(await screen.findByRole('button', { name: 'Enviando…' })).toBeDisabled();
     terminar(new Response('{}', { status: 201 }));
     expect(await screen.findByRole('button', { name: 'Publicar opinión' })).toBeEnabled();
+  });
+});
+
+
+
+const escribir = (texto: string) => fireEvent.change(screen.getByRole('searchbox'), { target: { value: texto } });
+const esperar = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+describe('Buscador', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    replace.mockClear();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('no navega en cada tecla: espera 300 ms y solo usa el último texto', () => {
+    render(<Buscador q="" origen="" />);
+    escribir('c');
+    esperar(100);
+    escribir('ch');
+    esperar(100);
+    escribir('choco');
+    expect(replace).not.toHaveBeenCalled();
+
+    esperar(300);
+    expect(replace).toHaveBeenCalledTimes(1);
+    expect(replace).toHaveBeenCalledWith('/cafes?q=choco', { scroll: false });
+  });
+
+  it('conserva el filtro de origen al buscar', () => {
+    render(<Buscador q="" origen="Etiopía" />);
+    escribir('té');
+    esperar(300);
+    expect(replace).toHaveBeenCalledWith(`/cafes?${new URLSearchParams({ q: 'té', origen: 'Etiopía' })}`, { scroll: false });
+  });
+
+  it('al borrar el texto vuelve a /cafes limpio', () => {
+    render(<Buscador q="kenia" origen="" />);
+    escribir('');
+    esperar(300);
+    expect(replace).toHaveBeenCalledWith('/cafes', { scroll: false });
+  });
+
+  it('no navega al montarse ni si el texto no cambia', () => {
+    render(<Buscador q="kenia" origen="" />);
+    esperar(1000);
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it('funciona sin JavaScript: es un formulario GET hacia /cafes', () => {
+    render(<Buscador q="" origen="Brasil" />);
+    const formulario = screen.getByRole('search');
+    expect(formulario).toHaveAttribute('action', '/cafes');
+    expect(formulario.querySelector('input[name="origen"]')).toHaveValue('Brasil');
   });
 });

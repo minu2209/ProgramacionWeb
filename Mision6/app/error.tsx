@@ -1,7 +1,7 @@
 'use client'; // Los error boundaries tienen que ser Client Components.
 
 import { useEffect } from 'react';
-import Aviso from '@/components/Aviso';
+import { Aviso } from '@/components/Piezas';
 
 export default function Error({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {

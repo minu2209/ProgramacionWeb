@@ -1,6 +1,6 @@
 import { buscarCafe } from '@/lib/datos';
 import { agregarOpinion, listarOpiniones, mediaPuntuacion } from '@/lib/opiniones';
-import { responderError } from '@/lib/respuestas';
+import { responderError } from '@/lib/cliente';
 import { validarOpinion } from '@/lib/validar';
 
 type Contexto = { params: Promise<{ slug: string }> };

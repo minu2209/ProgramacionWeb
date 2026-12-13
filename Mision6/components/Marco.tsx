@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export default function Cabecera() {
+export function Cabecera() {
   return (
     <header className="sticky top-0 z-10 border-b border-cafe/10 bg-crema/90 backdrop-blur dark:border-crema/10 dark:bg-tueste/90">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-gutter">
@@ -26,5 +26,15 @@ export default function Cabecera() {
         </nav>
       </div>
     </header>
+  );
+}
+
+export function Pie() {
+  return (
+    <footer className="border-t border-cafe/10 py-8 text-center text-sm text-cafe-claro dark:border-crema/10 dark:text-crema/70">
+      <p>
+        Bruma es un producto inventado para la misión M6 · Next.js 16, App Router y Route Handlers.
+      </p>
+    </footer>
   );
 }

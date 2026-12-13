@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Buscador from '@/components/Buscador';
-import TarjetaCafe from '@/components/TarjetaCafe';
+import { Buscador } from '@/components/Interactivos';
+import { TarjetaCafe } from '@/components/Piezas';
 import { obtenerCafes } from '@/lib/api';
 
 export const metadata: Metadata = { title: 'Catálogo' };

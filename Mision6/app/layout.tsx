@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Fraunces, Inter } from 'next/font/google';
-import Cabecera from '@/components/Cabecera';
-import Pie from '@/components/Pie';
+import { Cabecera, Pie } from '@/components/Marco';
 import './globals.css';
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', weight: ['600', '800'] });

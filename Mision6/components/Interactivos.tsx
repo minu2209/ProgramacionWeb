@@ -1,13 +1,66 @@
-'use client'; // Estado del formulario, fetch desde el navegador y router.refresh(): solo existe en cliente.
+'use client'; // Los tres necesitan estado, eventos o hooks del router: interactividad real.
 
-import { useState, type FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { LIMITES, validarOpinion } from '@/lib/validar';
-import type { CuerpoError } from '@/lib/tipos';
+import type { CuerpoError } from '@/lib/datos';
+import Link from 'next/link';
+
+interface PropsBuscador {
+  q: string;
+  origen: string;
+}
+
+/**
+ * Busca mientras se escribe (con 300 ms de espera para no navegar en cada tecla).
+ * Es un formulario GET normal: sin JavaScript también funciona pulsando «Buscar».
+ */
+export function Buscador({ q, origen }: PropsBuscador) {
+  const router = useRouter();
+  const [texto, setTexto] = useState(q);
+  const ultimo = useRef(q);
+
+  useEffect(() => {
+    if (texto === ultimo.current) return;
+    const temporizador = setTimeout(() => {
+      ultimo.current = texto;
+      const parametros = new URLSearchParams();
+      if (texto.trim()) parametros.set('q', texto.trim());
+      if (origen) parametros.set('origen', origen);
+      const consulta = parametros.toString();
+      router.replace(consulta ? `/cafes?${consulta}` : '/cafes', { scroll: false });
+    }, 300);
+    return () => clearTimeout(temporizador);
+  }, [texto, origen, router]);
+
+  return (
+    <form role="search" action="/cafes" className="flex gap-2">
+      <label htmlFor="q" className="sr-only">
+        Buscar por nombre, origen o notas de cata
+      </label>
+      <input
+        id="q"
+        name="q"
+        type="search"
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        placeholder="Busca «chocolate», «floral», «Kenia»…"
+        className="w-full rounded-full border-2 border-cafe/20 bg-white/70 px-5 py-3 dark:border-crema/20 dark:bg-tueste-claro"
+      />
+      {origen && <input type="hidden" name="origen" value={origen} />}
+      <button
+        type="submit"
+        className="rounded-full bg-cafe px-6 py-3 font-semibold text-crema transition hover:bg-cafe-claro dark:bg-crema dark:text-tueste dark:hover:bg-crema-oscuro"
+      >
+        Buscar
+      </button>
+    </form>
+  );
+}
 
 type Errores = Record<string, string>;
 
-export default function FormularioOpinion({ slug }: { slug: string }) {
+export function FormularioOpinion({ slug }: { slug: string }) {
   const router = useRouter();
   const [errores, setErrores] = useState<Errores>({});
   const [errorGeneral, setErrorGeneral] = useState('');
@@ -152,5 +205,38 @@ export default function FormularioOpinion({ slug }: { slug: string }) {
         {enviando ? 'Enviando…' : 'Publicar opinión'}
       </button>
     </form>
+  );
+}
+
+export function PestanasCafe({ slug }: { slug: string }) {
+  const ruta = usePathname();
+  const pestanas = [
+    { href: `/cafes/${slug}`, texto: 'Ficha' },
+    { href: `/cafes/${slug}/opiniones`, texto: 'Opiniones' }
+  ];
+
+  return (
+    <nav aria-label="Secciones del café" className="mt-6 border-b border-cafe/10 dark:border-crema/10">
+      <ul className="flex gap-6">
+        {pestanas.map(({ href, texto }) => {
+          const activa = ruta === href;
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={activa ? 'page' : undefined}
+                className={`inline-block border-b-4 pb-2 font-semibold transition ${
+                  activa
+                    ? 'border-brasa text-brasa dark:border-ambar dark:text-ambar'
+                    : 'border-transparent hover:text-brasa dark:hover:text-ambar'
+                }`}
+              >
+                {texto}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

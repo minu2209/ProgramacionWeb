@@ -1,4 +1,4 @@
-import type { Cafe, CuerpoError, Opinion } from './tipos';
+import type { Cafe, CuerpoError, Opinion } from './datos';
 
 /** Error de la API con su código HTTP (0 si ni siquiera hubo respuesta). */
 export class ErrorApi extends Error {
@@ -69,4 +69,20 @@ export function crearCliente(base: string, fetchFn: Fetch = fetch) {
       return pedir<ListaOpiniones>(`/api/cafes/${encodeURIComponent(slug)}/opiniones`, true);
     }
   };
+}
+
+// ---------------------------------------------------------------------------
+// Lado servidor de la API: ayudas para los Route Handlers (app/api/**/route.ts).
+// Viven aquí para tener todo lo común de la API en un solo módulo sin dependencias de Next.
+// ---------------------------------------------------------------------------
+
+/** Respuesta de error con la misma forma en todos los Route Handlers. */
+export function responderError(estado: number, error: string, errores?: Record<string, string>): Response {
+  const cuerpo: CuerpoError = errores ? { error, errores } : { error };
+  return Response.json(cuerpo, { status: estado });
+}
+
+/** Con API_FALLA=1 la API responde 500: sirve para ver la pantalla de error.tsx. */
+export function fallaSimulada(): boolean {
+  return process.env.API_FALLA === '1';
 }

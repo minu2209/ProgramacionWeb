@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Estrellas from '@/components/Estrellas';
-import FormularioOpinion from '@/components/FormularioOpinion';
+import { Estrellas } from '@/components/Piezas';
+import { FormularioOpinion } from '@/components/Interactivos';
 import { obtenerCafe, obtenerOpiniones } from '@/lib/api';
 
 type Props = { params: Promise<{ slug: string }> };

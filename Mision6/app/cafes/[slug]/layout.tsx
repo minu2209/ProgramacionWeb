@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import PestanasCafe from '@/components/PestanasCafe';
+import { PestanasCafe } from '@/components/Interactivos';
 import { obtenerCafe } from '@/lib/api';
 
 type Props = { children: React.ReactNode; params: Promise<{ slug: string }> };

@@ -1,5 +1,5 @@
 import { buscarCafe } from '@/lib/datos';
-import { responderError } from '@/lib/respuestas';
+import { responderError } from '@/lib/cliente';
 
 // GET /api/cafes/:slug → 200 con el café, o 404 si no existe.
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {

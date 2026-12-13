@@ -9,7 +9,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    setupFiles: ['./tests/setup.ts'],
+    globals: true, // necesario para que Testing Library limpie el DOM tras cada test
     include: ['tests/**/*.test.{ts,tsx}'],
     css: false
   }

@@ -1,4 +1,4 @@
-import type { NuevaOpinion, ResultadoValidacion } from './tipos';
+import type { NuevaOpinion, ResultadoValidacion } from './datos';
 
 export const LIMITES = {
   autor: { min: 2, max: 40 },

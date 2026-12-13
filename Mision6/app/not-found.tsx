@@ -1,4 +1,4 @@
-import Aviso from '@/components/Aviso';
+import { Aviso } from '@/components/Piezas';
 
 // Se muestra para cualquier URL que no exista y para notFound() fuera de /cafes.
 export default function NoEncontrada() {

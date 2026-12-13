@@ -1,5 +1,5 @@
 import { CAFES, filtrarCafes, listarOrigenes } from '@/lib/datos';
-import { fallaSimulada, responderError } from '@/lib/respuestas';
+import { fallaSimulada, responderError } from '@/lib/cliente';
 
 // GET /api/cafes?q=floral&origen=Etiopía
 export async function GET(request: Request) {
